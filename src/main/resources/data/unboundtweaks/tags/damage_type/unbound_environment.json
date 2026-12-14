@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#unbound:world_harm",
+    "unbound:vacuum",
+    "unbound:acid",
+    "unbound:pressure",
+    "unbound:heat",
+    "unbound:hail",
+    "unbound:micrometeorite",
+    "unbound:radiation"
+  ]
+}

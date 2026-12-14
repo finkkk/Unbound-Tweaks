@@ -1,0 +1,140 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+group = 'io.github.finkkk.unboundtweaks'
+version = mod_version
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    gameTest {
+        compileClasspath += main.output + main.compileClasspath
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'unboundtweaks'
+        }
+    }
+
+    mods {
+        unboundtweaks {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
+        }
+    }
+}
+
+def localMods = providers.gradleProperty('localModsDir')
+def unboundJar = providers.gradleProperty('unboundJar').map { file(it) }.orElse(
+        localMods.map { dir -> fileTree(dir) {
+            include 'unbound-neoforge-1.21.1-*.jar'
+        }.singleFile }
+)
+def geckoLibJars = unboundJar.map { jar -> fileTree(jar.parentFile) {
+    include 'geckolib-neoforge-1.21.1-*.jar'
+} }
+def sableJar = providers.gradleProperty('sableJar').map { file(it) }.orElse(
+        unboundJar.map { jar -> new File(jar.parentFile, 'sable-neoforge-1.21.1-2.0.6.jar') }
+)
+def extractedSableCompanion = layout.buildDirectory.file('tmp/sable/sable-companion.jar')
+def extractSableCompanion = tasks.register('extractSableCompanion') {
+    inputs.files(sableJar)
+    outputs.file(extractedSableCompanion)
+    doLast {
+        def jar = sableJar.orNull
+        if (jar == null || !jar.isFile()) {
+            throw new GradleException('Supply Sable 2.0.6 with -PsableJar=<jar> or place it next to Unbound.')
+        }
+        def output = extractedSableCompanion.get().asFile
+        output.parentFile.mkdirs()
+        new java.util.zip.ZipFile(jar).withCloseable { zip ->
+            def entry = zip.entries().find { it.name.startsWith('META-INF/jarjar/sable-companion-') && it.name.endsWith('.jar') }
+            if (entry == null) {
+                throw new GradleException('Sable JAR is missing its embedded companion library.')
+            }
+            zip.getInputStream(entry).withCloseable { input ->
+                output.withOutputStream { input.transferTo(it) }
+            }
+        }
+    }
+}
+// Unbound 0.18.0+ 将核心类打入内嵌 Jar-in-Jar (META-INF/jarjar/unbound_pack.jar)，
+// 本地平铺 JAR 作为 compileOnly 依赖时需自动解包后一并加入编译类路径。
+def extractedUnboundPack = layout.buildDirectory.file('tmp/unbound-pack/unbound_pack.jar')
+def extractUnboundPack = tasks.register('extractUnboundPack') {
+    inputs.files(unboundJar)
+    outputs.file(extractedUnboundPack)
+    doLast {
+        def outFile = extractedUnboundPack.get().asFile
+        outFile.parentFile.mkdirs()
+        boolean extracted = false
+        if (unboundJar.isPresent() && unboundJar.get().isFile()) {
+            new java.util.zip.ZipFile(unboundJar.get()).withCloseable { zip ->
+                def entry = zip.getEntry('META-INF/jarjar/unbound_pack.jar')
+                if (entry != null) {
+                    zip.getInputStream(entry).withCloseable { input ->
+                        outFile.withOutputStream { output -> input.transferTo(output) }
+                    }
+                    extracted = true
+                }
+            }
+        }
+        if (!extracted) {
+            new java.util.zip.ZipOutputStream(outFile.newOutputStream()).withCloseable { zos ->
+                // Empty placeholder JAR for Unbound versions without nested unbound_pack.jar.
+            }
+        }
+    }
+}
+
+dependencies {
+    compileOnly files(unboundJar, geckoLibJars)
+    compileOnly files(extractedUnboundPack) { builtBy extractUnboundPack }
+    compileOnly files(sableJar)
+    compileOnly files(extractedSableCompanion) { builtBy extractSableCompanion }
+    runtimeOnly files(unboundJar, geckoLibJars)
+    if (providers.gradleProperty('runWithSable').isPresent()) {
+        runtimeOnly files(sableJar)
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(extractUnboundPack)
+    doFirst {
+        if (!unboundJar.isPresent() || !unboundJar.get().isFile()) {
+            throw new GradleException('Supply the Unbound JAR with -PunboundJar=<jar> or -PlocalModsDir=<mods directory>.')
+        }
+        if (geckoLibJars.get().files.size() != 1) {
+            throw new GradleException('Put one GeckoLib NeoForge 1.21.1 JAR next to the Unbound JAR.')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property('modVersion', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: project.version)
+    }
+    from('unbound-tweaks-cover.png')
+    from('LICENSE')
+}

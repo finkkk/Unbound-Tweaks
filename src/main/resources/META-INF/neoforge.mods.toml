@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "unboundtweaks"
+version = "${modVersion}"
+displayName = "Unbound Tweaks"
+authors = "finkkk"
+logoFile = "unbound-tweaks-cover.png"
+description = '''
+Server management, Sable spaceflight and client compatibility for Unbound.
+'''
+
+[[mixins]]
+config = "unboundtweaks.mixins.json"
+
+[[dependencies.unboundtweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.267,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.unboundtweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.unboundtweaks]]
+modId = "unbound"
+type = "required"
+versionRange = "[0.18.0,)"
+ordering = "AFTER"
+side = "BOTH"
