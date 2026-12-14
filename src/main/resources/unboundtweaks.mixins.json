@@ -28,6 +28,7 @@
     "StationBucketPlacementMixin",
     "WorkshopBuildLimitMixin",
     "ZeroGForgeInvoker",
+    "flan.FlanEntityInteractMixin",
     "l2.L2ComplementsImmunityMixin",
     "l2.L2HostilityImmunityMixin",
     "l2.UnboundClimateDamageMixin",

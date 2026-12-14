@@ -119,6 +119,8 @@
   "unboundtweaks.configuration.bossEditor": "Enable Boss Editor UI",
   "unboundtweaks.configuration.bossEditor.tooltip": "Enable the Boss multiplier editor screen (requires bossMultipliers).",
   "unboundtweaks.configuration.shipScuttlerPermission": "Ship Scuttler Permission",
+  "unboundtweaks.configuration.flanAllowShipInteraction": "Allow Starship Interaction in Flan Claims",
+  "unboundtweaks.configuration.flanAllowShipInteraction.tooltip": "Enabled by default. Flan claims allow right-click interactions with every Unbound starship. Boarding and piloting still follow Unbound's crew permissions.",
   "unboundtweaks.configuration.shipScuttlerPermission.tooltip": "Who may use the Ship Scuttler to permanently destroy Unbound ships (OP or ALL). Can also be changed via /unboundtweaks scuttler permission.",
   "unboundtweaks.configuration.defaultShipsPerPlayer": "Default Starships Per Player",
   "unboundtweaks.configuration.defaultShipsPerPlayer.tooltip": "Default number of Unbound starships each player may build before using Starship Slot Permits. Can also be changed via /unboundtweaks ships default.",

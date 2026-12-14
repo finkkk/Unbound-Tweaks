@@ -119,6 +119,8 @@
   "unboundtweaks.configuration.bossEditor": "启用 Boss 编辑界面",
   "unboundtweaks.configuration.bossEditor.tooltip": "允许通过指令打开 Boss 倍率图形界面（需同时启用 Boss 倍率调整）。",
   "unboundtweaks.configuration.shipScuttlerPermission": "飞船损毁器权限",
+  "unboundtweaks.configuration.flanAllowShipInteraction": "Flan 领地放行星舰交互",
+  "unboundtweaks.configuration.flanAllowShipInteraction.tooltip": "默认开启。让 Flan 领地始终放行 Unbound 星舰实体的右键交互。登舰和驾驶仍遵循 Unbound 的船员权限。",
   "unboundtweaks.configuration.shipScuttlerPermission.tooltip": "控制谁可以使用飞船损毁器彻底销毁飞船（OP 或 ALL），也可用 /unboundtweaks scuttler permission 动态切换。",
   "unboundtweaks.configuration.defaultShipsPerPlayer": "每玩家默认星舰额度",
   "unboundtweaks.configuration.defaultShipsPerPlayer.tooltip": "每位玩家未使用星舰扩容许可前的默认可建造星舰数量。也可用 /unboundtweaks ships default 动态调整。",

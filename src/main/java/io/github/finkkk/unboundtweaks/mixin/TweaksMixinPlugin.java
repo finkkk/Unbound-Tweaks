@@ -12,6 +12,7 @@ public final class TweaksMixinPlugin implements IMixinConfigPlugin {
     private boolean sablePresent;
     private boolean l2ComplementsPresent;
     private boolean l2HostilityPresent;
+    private boolean flanPresent;
     private static boolean vivecraftCompatSupported;
     private static boolean vivecraftPresent;
     private boolean minoPresent;
@@ -23,6 +24,7 @@ public final class TweaksMixinPlugin implements IMixinConfigPlugin {
         nativeSable = sablePresent && mods.getModFileById("dimensional_sable") == null;
         l2ComplementsPresent = mods != null && mods.getModFileById("l2complements") != null;
         l2HostilityPresent = mods != null && mods.getModFileById("l2hostility") != null;
+        flanPresent = mods != null && mods.getModFileById("flan") != null;
         // The VR compatibility hooks target the Unbound 0.18.0 client implementation.
         vivecraftPresent = mods != null && mods.getModFileById("vivecraft") != null;
         minoPresent = mods != null && mods.getModFileById("minopp") != null;
@@ -37,6 +39,9 @@ public final class TweaksMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".flan.FlanEntityInteractMixin")) {
+            return flanPresent;
+        }
         if (mixinClassName.endsWith(".vivecraft.MinoTableCursorMixin")) {
             return vivecraftPresent && minoPresent;
         }

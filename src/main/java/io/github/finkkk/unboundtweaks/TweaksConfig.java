@@ -46,6 +46,8 @@ public final class TweaksConfig {
     private static final ModConfigSpec.BooleanValue BOSS_MULTIPLIERS;
     private static final ModConfigSpec.BooleanValue BOSS_EDITOR;
     private static final ModConfigSpec.EnumValue<ShipScuttlerPermission> SHIP_SCUTTLER_PERMISSION;
+    private static final ModConfigSpec.BooleanValue FLAN_ALLOW_SHIP_INTERACTION;
+    private static volatile boolean flanAllowShipInteraction;
     private static final ModConfigSpec.BooleanValue SHIP_LIMIT_ENABLED;
     private static final ModConfigSpec.IntValue DEFAULT_SHIPS_PER_PLAYER_SPEC;
     private static final ModConfigSpec.IntValue MAX_SHIPS_PER_PLAYER;
@@ -96,6 +98,10 @@ public final class TweaksConfig {
                         "星舰损毁器使用权限。OP 仅限管理员，ALL 允许所有玩家。也可用 /unboundtweaks scuttler permission 修改。")
                 .translation("unboundtweaks.configuration.shipScuttlerPermission")
                 .defineEnum("shipScuttlerPermission", ShipScuttlerPermission.OP);
+        FLAN_ALLOW_SHIP_INTERACTION = builder.comment("安装 Flan 时，让领地始终放行 Unbound 星舰实体的右键交互，默认开启。",
+                        "登舰、驾驶和其他操作仍遵循 Unbound 的船员权限。")
+                .translation("unboundtweaks.configuration.flanAllowShipInteraction")
+                .define("flanAllowShipInteraction", true);
         SHIP_LIMIT_ENABLED = builder.comment("开启每玩家星舰限额与扩容许可。默认开启。也可用 /unboundtweaks ships enabled 修改。")
                 .translation("unboundtweaks.configuration.shipLimitEnabled")
                 .define("shipLimitEnabled", true);
@@ -177,6 +183,10 @@ public final class TweaksConfig {
 
     public static boolean keepSpacesuitOnDeath() {
         return keepSpacesuitOnDeath;
+    }
+
+    public static boolean flanAllowShipInteraction() {
+        return flanAllowShipInteraction;
     }
 
     static void setKeepSpacesuitOnDeath(boolean enabled) {
@@ -351,6 +361,7 @@ public final class TweaksConfig {
             active = UNLOADED;
             environmentDamageMultiplier = (float) DEFAULT_ENVIRONMENT_DAMAGE_MULTIPLIER;
             keepSpacesuitOnDeath = false;
+            flanAllowShipInteraction = false;
             physicsSpaceflight = DEFAULT_PHYSICS_SPACEFLIGHT;
         }
     }
@@ -364,6 +375,7 @@ public final class TweaksConfig {
     private static void refreshLoaded() {
         environmentDamageMultiplier = ENVIRONMENT_DAMAGE_MULTIPLIER.get().floatValue();
         keepSpacesuitOnDeath = KEEP_SPACESUIT_ON_DEATH.get();
+        flanAllowShipInteraction = FLAN_ALLOW_SHIP_INTERACTION.get();
         var next = new Options(
                 STARGATE_MINING.get(),
                 BOSS_ALTAR_PROTECTION.get(),

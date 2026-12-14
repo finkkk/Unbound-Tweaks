@@ -13,7 +13,7 @@ Unbound Tweaks 是 Minecraft 1.21.1 NeoForge 的 Unbound 附属模组。玩家�
 
 - **运行环境** · Minecraft **1.21.1**、Java **21**、NeoForge **21.1.267 或更新的 21.1.x**、Unbound **0.18.0 或兼容版本**。VR 望远镜和火箭镜头的适配钩子针对 **Unbound 0.18.0**。
 - **多人服** · 将同版本的 `unbound-tweaks-0.6.0.jar` 放入服务端和客户端的 `mods`。客户端负责本地画面、输入和界面，服务端负责物品、限额、租期、跨维和 Boss 数据。单人存档由内置服务器执行服务端规则。
-- **可选模组** · Sable 提供物理结构跨维的基础，0.6.0 使用 Sable **2.0.6** 验证。Create: Aeronautics 可用于组装和驾驶飞行器。Dimensional Sable、Sable Quota、Drive By Wire、Iris、Vivecraft、Mino++、IMBlocker、Corpse 和 L2 系列的联动在对应环境中启用。
+- **可选模组** · Sable 提供物理结构跨维的基础，0.6.0 使用 Sable **2.0.6** 验证。Create: Aeronautics 可用于组装和驾驶飞行器。Flan、Dimensional Sable、Sable Quota、Drive By Wire、Iris、Vivecraft、Mino++、IMBlocker、Corpse 和 L2 系列的联动在对应环境中启用。
 
 ## 客户端功能
 
@@ -69,6 +69,12 @@ Unbound Tweaks 是 Minecraft 1.21.1 NeoForge 的 Unbound 附属模组。玩家�
 | `/unboundtweaks physics requireUnlock <true\|false>` | `physicsSpaceflightRequirePlanetUnlock` | `true`，需要解锁目的地 |
 | `/unboundtweaks physics minPlanets <数量>` | `minVisitedPlanetsForPhysicsSpaceflight` | `0`，范围 `0–64` |
 | `/unboundtweaks physics cooldown <刻>` | `physicsSpaceflightCooldownTicks` | `100` 刻，约 5 秒，范围 `20–1200` |
+
+### Flan 领地与 Unbound 星舰
+
+安装 Flan 后，领地和子领地默认始终放行对所有 Unbound 星舰实体的右键交互。即使领地未给访客开放星舰权限，拥有 Unbound 船员权限的玩家仍可登舰并开走自己的船。Unbound 的船员、舰船归属和损毁器权限，以及 Flan 对其他实体、方块和容器的保护照常生效。
+
+服务端 `config/unboundtweaks-server.toml` 中的 `flanAllowShipInteraction` 默认为 `true`。设为 `false` 即恢复 Flan 原来的领地判定。联动适配 Flan **1.12.9**（Minecraft 1.21.1 NeoForge），仅在安装 Flan 时生效。
 
 ### Unbound 星舰管理、额度与损毁器
 
