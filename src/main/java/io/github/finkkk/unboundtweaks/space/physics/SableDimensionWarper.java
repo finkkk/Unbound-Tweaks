@@ -486,6 +486,7 @@ final class SableDimensionWarper {
     private record PreparedPlot(SubLevelData data, Vector3d linear, Vector3d angular) {}
 
     static final class Rejected extends RuntimeException {
+        private static final long serialVersionUID = 1L;
         private final String reason;
 
         Rejected(String reason, String detail) {

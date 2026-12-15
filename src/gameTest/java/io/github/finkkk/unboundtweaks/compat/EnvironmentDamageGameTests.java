@@ -26,10 +26,10 @@ public final class EnvironmentDamageGameTests {
         victim.setAirSupply(0);
         float originalHealth = victim.getHealth();
         for (int tick = 0; tick < 19; tick++) {
-            Breathing.end(victim);
+            Breathing.end(victim, victim.getAirSupply());
         }
         test.assertTrue(victim.getHealth() == originalHealth, "Vacuum damage should wait for the twentieth tick");
-        Breathing.end(victim);
+        Breathing.end(victim, victim.getAirSupply());
         float expected = 2.0F * TweaksConfig.environmentDamageMultiplier();
         test.assertTrue(Math.abs(originalHealth - victim.getHealth() - expected) < 0.001F,
                 "Vacuum damage should use the configured multiplier");
@@ -38,34 +38,39 @@ public final class EnvironmentDamageGameTests {
 
     @GameTest(template = "empty")
     public static void climateDamageScalesAtTheOriginalInterval(GameTestHelper test) {
-        var player = new ClimateDamageProbe(test.getLevel());
-        player.setPos(test.absolutePos(BlockPos.ZERO).getCenter());
+        var cold = new ClimateDamageProbe(test.getLevel());
+        var heat = new ClimateDamageProbe(test.getLevel());
+        var acid = new ClimateDamageProbe(test.getLevel());
+        for (var player : new ClimateDamageProbe[]{cold, heat, acid}) {
+            player.setPos(test.absolutePos(BlockPos.ZERO).getCenter());
+        }
         float expected = TweaksConfig.environmentDamageMultiplier();
         try {
-            Climate.set(player, -1.0F);
-            player.tickCount = 39;
-            Climate.tick(player);
-            test.assertTrue(player.source == null, "Climate damage should wait for the fortieth tick");
+            Climate.set(cold, -1.0F);
+            cold.tickCount = 39;
+            Climate.tick(cold);
+            test.assertTrue(cold.source == null, "Climate damage should wait for the fortieth tick");
 
-            player.tickCount = 40;
-            Climate.tick(player);
-            test.assertTrue(player.source != null && player.source.is(DamageTypes.FREEZE) && player.amount == expected,
+            cold.tickCount = 40;
+            Climate.tick(cold);
+            test.assertTrue(cold.source != null && cold.source.is(DamageTypes.FREEZE) && cold.amount == expected,
                     "Atmospheric cold should scale the freezing hit");
 
-            Climate.set(player, 1.0F);
-            player.source = null;
-            Climate.tick(player);
-            test.assertTrue(player.source != null && player.source.is(Climate.HEAT) && player.amount == expected,
+            Climate.set(heat, 1.0F);
+            heat.tickCount = 40;
+            Climate.tick(heat);
+            test.assertTrue(heat.source != null && heat.source.is(Climate.HEAT) && heat.amount == expected,
                     "Extreme heat should scale the heat hit");
 
-            Climate.set(player, 0.0F);
-            Climate.setAcid(player, 1.0F);
-            player.source = null;
-            Climate.tick(player);
-            test.assertTrue(player.source != null && player.source.is(Climate.ACID) && player.amount == expected,
+            Climate.setAcid(acid, 1.0F);
+            acid.tickCount = 40;
+            Climate.tick(acid);
+            test.assertTrue(acid.source != null && acid.source.is(Climate.ACID) && acid.amount == expected,
                     "Acid exposure should scale the corrosion hit");
         } finally {
-            Climate.forget(player);
+            Climate.forget(cold);
+            Climate.forget(heat);
+            Climate.forget(acid);
         }
         test.succeed();
     }

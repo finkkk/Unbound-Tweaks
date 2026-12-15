@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.finkkk.unboundtweaks.client.ClientTweaksConfig;
 import io.github.finkkk.unboundtweaks.client.VivecraftCompat;
 import me.moltea.unbound.client.render.SuitWornLayer;
+import me.moltea.unbound.client.suit.SuitPreview;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,8 +20,8 @@ abstract class SuitWornLayerMixin {
     private void unboundtweaks$hideSpacesuit(PoseStack pose, MultiBufferSource buffers, int light,
                                             AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                                             float partialTick, float age, float headYaw, float headPitch, CallbackInfo ci) {
-        if (!ClientTweaksConfig.options().renderSpacesuits()
-                || (player == Minecraft.getInstance().player && VivecraftCompat.isActive())) {
+        if (!SuitPreview.active(player) && (!ClientTweaksConfig.options().renderSpacesuits()
+                || (player == Minecraft.getInstance().player && VivecraftCompat.isActive()))) {
             ci.cancel();
         }
     }

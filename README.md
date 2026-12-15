@@ -1,4 +1,4 @@
-# Unbound Tweaks 0.6.0
+# Unbound Tweaks 0.6.1
 
 ![Unbound Tweaks 封面](unbound-tweaks-cover.png)
 
@@ -11,15 +11,15 @@ Unbound Tweaks 是 Minecraft 1.21.1 NeoForge 的 Unbound 附属模组。玩家�
 
 ## 安装
 
-- **运行环境** · Minecraft **1.21.1**、Java **21**、NeoForge **21.1.267 或更新的 21.1.x**、Unbound **0.18.0 或兼容版本**。VR 望远镜和火箭镜头的适配钩子针对 **Unbound 0.18.0**。
-- **多人服** · 将同版本的 `unbound-tweaks-0.6.0.jar` 放入服务端和客户端的 `mods`。客户端负责本地画面、输入和界面，服务端负责物品、限额、租期、跨维和 Boss 数据。单人存档由内置服务器执行服务端规则。
-- **可选模组** · Sable 提供物理结构跨维的基础，0.6.0 使用 Sable **2.0.6** 验证。Create: Aeronautics 可用于组装和驾驶飞行器。Flan、Dimensional Sable、Sable Quota、Drive By Wire、Iris、Vivecraft、Mino++、IMBlocker、Corpse 和 L2 系列的联动在对应环境中启用。
+- **运行环境** · Minecraft **1.21.1**、Java **21**、NeoForge **21.1.267 或更新的 21.1.x**、Unbound **0.18.2 或兼容版本**。VR 望远镜和火箭镜头的适配钩子针对 **Unbound 0.18.2**。
+- **多人服** · 将同版本的 `unbound-tweaks-0.6.1.jar` 放入服务端和客户端的 `mods`。客户端负责本地画面、输入和界面，服务端负责物品、限额、租期、跨维和 Boss 数据。单人存档由内置服务器执行服务端规则。
+- **可选模组** · Sable 提供物理结构跨维的基础，0.6.1 使用 Sable **2.0.6** 构建。Create: Aeronautics 可用于组装和驾驶飞行器。Flan、Dimensional Sable、Sable Quota、Drive By Wire、Iris、Vivecraft、Mino++、IMBlocker、Corpse 和 L2 系列的联动在对应环境中启用。
 
 ## 客户端功能
 
 ### PC 与 VR 的宇航服显示
 
-默认隐藏本客户端看到的所有 Unbound 宇航服外观。**PC 和 VR 都适用**，涵盖第一人称、第三人称以及其他玩家身上的宇航服。执行 `/spacesuitrender true` 或打开 `renderSpacesuits` 可恢复显示，执行 `/spacesuitrender false` 可再次隐藏。Vivecraft 进入 VR 模式时，本人的宇航服始终隐藏，其他玩家的外观遵循你的设置。氧气、电量、模块和防护仍照常运作。
+默认隐藏本客户端在游戏世界中看到的 Unbound 宇航服外观。**PC 和 VR 都适用**，涵盖第一人称、第三人称以及其他玩家身上的宇航服。执行 `/spacesuitrender true` 或打开 `renderSpacesuits` 可恢复显示，执行 `/spacesuitrender false` 可再次隐藏。Vivecraft 进入 VR 模式时，本人在游戏世界中的宇航服始终隐藏，其他玩家的外观遵循你的设置。宇航服界面仍可预览外观。氧气、电量、模块和防护仍照常运作。
 
 ### Vivecraft 望远镜、火箭镜头与 Mino++ 联动
 
@@ -189,7 +189,7 @@ Unbound Tweaks 是 Minecraft 1.21.1 NeoForge 的 Unbound 附属模组。玩家�
 
 Linux 和 macOS 可用 `./gradlew`。成品位于 `build/libs/`。开发运行时可加 `-PrunWithSable` 启用 Sable。
 
-0.6.0 构建已通过。四种专用服务端组合各通过 **33 项 GameTest**，分别是 Sable + Drive By Wire、Sable + Dimensional Sable + Drive By Wire、仅 Sable、无 Sable。测试覆盖跨维往返、线控、额度、续期、存档、Boss 和生存规则。空间站传回地球时遇到的 TPS 瞬降仍需独立采样确认。
+0.6.1 已适配 Unbound 0.18.2，主代码和 GameTest 代码均通过编译；完整游戏内回归仍需在 0.18.2 环境重跑。此前 0.6.0 在四种专用服务端组合各通过 **33 项 GameTest**，分别是 Sable + Drive By Wire、Sable + Dimensional Sable + Drive By Wire、仅 Sable、无 Sable。测试覆盖跨维往返、线控、额度、续期、存档、Boss 和生存规则。空间站传回地球时遇到的 TPS 瞬降仍需独立采样确认。
 
 ## 许可证
 

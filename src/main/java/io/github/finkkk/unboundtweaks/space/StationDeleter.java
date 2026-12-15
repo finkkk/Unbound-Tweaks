@@ -33,6 +33,7 @@ import me.moltea.unbound.space.autopilot.Voyages;
 import me.moltea.unbound.space.emitter.EmitterStructure;
 import me.moltea.unbound.space.emitter.OrbitalHeartBlock;
 import me.moltea.unbound.space.emitter.OrbitalHeartBlockEntity;
+import me.moltea.unbound.space.freighter.FreighterMooring;
 import me.moltea.unbound.space.research.Research;
 import me.moltea.unbound.space.station.Station;
 import me.moltea.unbound.space.station.Stations;
@@ -790,7 +791,9 @@ public final class StationDeleter {
             }
         }
 
-        // 10. 正式移出 OwnStations.byId、同步全服客户端并入队 OwnBuilder.undo 拆除全部结构方块。
+        // 10. 先解除 0.18.2 新增的货船系泊（与官方整站拆解一致），再移出 OwnStations.byId、
+        //     同步全服客户端并入队 OwnBuilder.undo 拆除全部结构方块。
+        FreighterMooring.undockStation(server, station.id());
         stationsInvoker.unboundtweaks$dissolve(station, undoParts);
         // 合并蓝图扫描边界箱进全域防遗留清扫任务（若配置开启），确保扩容层、外环、顶层甲板与外来方块零残留。
         StationResidueCleaner.scheduleAfterDissolve(server, station, scanBox);

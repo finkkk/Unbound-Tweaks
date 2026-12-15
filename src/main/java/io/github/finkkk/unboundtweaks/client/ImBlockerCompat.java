@@ -21,7 +21,7 @@ final class ImBlockerCompat {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String IMBLOCKER_CONFIG_CLASS = "io.github.reserveword.imblocker.common.IMBlockerConfig";
 
-    /** Unbound 0.18.0 中所有使用自绘输入（非 EditBox）的文本输入界面类名。 */
+    /** Unbound 0.18.x 中使用自绘输入（非 EditBox）的文本输入界面类名。 */
     static final List<String> UNBOUND_TEXT_SCREENS = List.of(
             "me.moltea.unbound.client.space.StationTeamScreen",
             "me.moltea.unbound.client.space.ShipScreen",

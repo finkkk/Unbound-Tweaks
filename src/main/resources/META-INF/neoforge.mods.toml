@@ -32,6 +32,6 @@ side = "BOTH"
 [[dependencies.unboundtweaks]]
 modId = "unbound"
 type = "required"
-versionRange = "[0.18.0,)"
+versionRange = "[0.18.2,)"
 ordering = "AFTER"
 side = "BOTH"
